@@ -4,7 +4,7 @@ results/sets/exc50.json), и контроль - 32 случайных возбу
 import base64, json
 from pathlib import Path
 
-FC = Path("D:/Claude codes/flycraft"); SC = Path("D:/Claude codes/flyvr/science"); OUT = Path(__file__).with_name("cc4")
+ROOT = Path(__file__).resolve().parents[1]; FC = ROOT.parent / "flycraft"; SC = ROOT / "science"; OUT = Path(__file__).with_name("cc4")
 OUT.mkdir(exist_ok=True)
 files = {f"flycraft/{n}": FC / n for n in ["brain.py", "load_connectome.py", "growth.py", "config.yaml",
                                            "data/mbon_labels_v2.yaml", "data/mbon_valence.yaml"]}

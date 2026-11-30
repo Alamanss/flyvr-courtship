@@ -1,28 +1,45 @@
-# VR-стенд поведения дрозофилы (WebXR, three.js)
+# web/ — browser and WebXR demo
 
-Вы играете самку дрозофилы в круглой арене. Самцом управляет модель мозга (сейчас заглушка `brain_stub.js`, позже — подсеть коннектома в `brain.js`). Без сборки: чистые ES-модули, three.js 0.170.0 с CDN (importmap в `index.html`, нужен интернет).
+A male fly driven in real time by a subnetwork of the MaleCNS connectome model. Pure ES modules, three.js 0.170 from a
+CDN (import map in `index.html`), no build step. Live: https://flyvr-courtship.vercel.app
 
-## Запуск на десктопе
+## Run
+
 ```bash
-cd "D:/Claude codes/flyvr/web"
-python -m http.server 8000
+python -m http.server 8234 --directory web
 ```
-Откройте http://localhost:8000. Управление: WASD — ходьба, мышь (зажать) — камера, колесо — масштаб, Пробел — отказать, C — вид от первого лица, E — глаза самца, M — звук. Справа панель оптогенетики, запись и экспорт CSV.
 
-## Quest (Meta Browser)
-WebXR работает только с HTTPS или с `localhost`.
-1. **USB + adb** (проще всего): включите режим разработчика, подключите Quest, затем
-   `adb reverse tcp:8000 tcp:8000`, запустите сервер на ПК и откройте на Quest `http://localhost:8000`, нажмите «Войти в VR».
-2. **Vercel**: из папки `web` выполните `vercel --prod` (статический сайт, сборка не нужна) и откройте выданный HTTPS-адрес.
+Open http://localhost:8234 (add `?net=full` for the 40,000-neuron subnetwork; default is 7,360 neurons).
+WebXR needs HTTPS or `localhost`: on a headset open the deployed site, or forward the port with
+`adb reverse tcp:8234 tcp:8234`.
 
-В VR: слева плавающая панель (луч контроллера + триггер, щипок рукой или тычок пальцем), справа облако нейронов. Сжатие рукояти (grip) или резкий отход от самца = «Отказать». Экспорт CSV в VR откладывается до выхода из VR (браузер не умеет скачивать внутри сессии).
+## What you can do
 
-## Интерфейс мозга (`brain.js` должен экспортировать `Brain`)
-`await Brain.load(url)`, `setInput({femaleBearing, femaleDistance, femaleSpeed, cva, rejection})`, `setOpto(группа, -1|0|1)`, `setMode('naive'|'trained')`, `step(dt)`, `outputs()` → `{turn, forward, wingExt, pulse, sine, arousal}`, `groups()` → `[{name,label,color,idx}]`, `activity` (Float32Array N), `positions` (Float32Array N*3 в [-1,1]).
-Подмена: заменить содержимое `brain.js`. Облако и панель строятся из `groups()`; рёбра пути LC10a→P1/pC1→DN→pIP10→Song_VNC рисуются, если такие имена групп есть.
+- **Role "I am the female"**: WASD or your head position in VR moves the female; the male sees, turns, follows and
+  extends its wing. Space or the controller grip = rejection (a dopamine pulse into PAM01); the male learns online.
+- **Role "Experimenter"**: drag the flies with the mouse, or grab them with the controller ray or a hand pinch in VR;
+  the brain keeps running while the male is held. A fast hand movement towards the male is a looming stimulus.
+- **One or two females**, each with or without the pheromone cVA, with a running count of the time the male courts each.
+- **Optogenetics panel**: switch neuron groups off / normal / on, including the 32 cVA→P1 neurons (mostly aSP-f/DC1)
+  from Section 3.7 of the preprint.
+- Naive or trained male (weights from the full-model training), recording to CSV, a view through the male's eyes.
 
-## CSV
-10 Гц: `t`, положение самки `female_x/female_y` (единицы арены, радиус 1; y = мировая Z), `female_speed`, `male_x/male_y/male_heading` (рад, направление в плоскости x,y), выходы мозга, `opto_*`, `mode`, `cva`, `rejection` (1 в строке, если был отказ), средняя активность `act_*`.
+The interface is in Russian: «с меткой cVA» = female carrying cVA (mated), «без метки» = without (virgin).
 
-## Файлы
-`main.js` цикл и сцена · `fly.js` модель мухи · `arena.js` арена · `brainview.js` облако нейронов · `audio.js` песня (WebAudio, HRTF) · `controls.js` описание панели (общее для HTML и VR) · `vrpanel.js` VR-панель и ввод · `eyes.js` мозаика «глаза самца» · `desktop.js` управление · `logger.js` запись.
+## Model in the browser
+
+`brain.js` integrates the same equations as the full model, dr/dt = (clip(W·r + I + b, 0, 1) − r)/τ, and the same
+compartment learning rule on KC→MBON synapses. `brain_worker.js` / `brain_proxy.js` run it in a Web Worker.
+Behavior is read only from neurons: turning from DNa01/02 plus the mushroom-body valence asymmetry, wing extension from
+pIP10, song from dPR1 and TN1a, take-off when the giant fiber (DNp01) responds; each readout is normalized to the
+response of the same subnetwork in a standard scene. The only behavioral constant is a baseline walking speed, and the
+flight trajectory itself is an animation.
+
+`data/subnet.json` — 7,360 neurons, gain 2. `data/full.json` + `full.bin` — 40,000 neurons, gain 6. Both are exported
+from the full model by `science/export_subnet.py` and checked against it (field `check` in the JSON).
+
+## Files
+
+`main.js` scene and main loop · `brain.js` model · `fly.js` fly model · `arena.js` arena · `brainview.js` neuron cloud ·
+`grab.js` moving flies by hand · `tour.js` guided tour · `audio.js` song (WebAudio) · `controls.js` panel definition ·
+`vrpanel.js` VR panel and input · `eyes.js` view through the male's eyes · `desktop.js` desktop controls · `logger.js` CSV.

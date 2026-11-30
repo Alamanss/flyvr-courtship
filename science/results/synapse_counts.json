@@ -1,0 +1,55 @@
+{
+ "p1_neurons": 88,
+ "p1_types": 26,
+ "p1_input_synapses": 116410,
+ "groups": {
+  "DC1/aSP-f": {
+   "types": [
+    "LH001m",
+    "LH002m",
+    "LH003m",
+    "LH006m",
+    "LH008m",
+    "PVLP205m",
+    "AVLP753m",
+    "SLP160"
+   ],
+   "synapses_onto_p1": 4578,
+   "percent_of_p1_input": 3.93,
+   "max_percent_for_one_p1_type": 11.0,
+   "p1_type_with_max": "pC1_16b"
+  },
+  "LC1, predicted GABAergic": {
+   "types": [
+    "LH004m",
+    "LH007m"
+   ],
+   "synapses_onto_p1": 716,
+   "percent_of_p1_input": 0.62,
+   "max_percent_for_one_p1_type": 3.3,
+   "p1_type_with_max": "pC1_3a"
+  },
+  "LC1, transmitter unclear (AVLP743m)": {
+   "types": [
+    "AVLP743m"
+   ],
+   "synapses_onto_p1": 595,
+   "percent_of_p1_input": 0.51,
+   "max_percent_for_one_p1_type": 3.2,
+   "p1_type_with_max": "pC1_3a"
+  },
+  "silenced set (5 types)": {
+   "types": [
+    "LH003m",
+    "LH008m",
+    "PVLP205m",
+    "AVLP738m",
+    "AVLP013"
+   ],
+   "synapses_onto_p1": 3760,
+   "percent_of_p1_input": 3.23,
+   "max_percent_for_one_p1_type": 7.4,
+   "p1_type_with_max": "pC1_16b"
+  }
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "seeds_high": [
+  0,
+  1,
+  6
+ ],
+ "seeds_low": [
+  4,
+  5
+ ],
+ "n_neurons": 164273,
+ "n_diff_gt_0.05": 4197,
+ "n_diff_gt_0.2": 803,
+ "n_diff_gt_0.2_not_stimulated": 788,
+ "groups": {
+  "p1": {
+   "high": 0.0877,
+   "low": 0.0719
+  },
+  "pip10": {
+   "high": 0.1055,
+   "low": 0.035
+  },
+  "m6": {
+   "high": 0.4719,
+   "low": 0.4706
+  },
+  "kc": {
+   "high": 0.01,
+   "low": 0.01
+  },
+  "fwd": {
+   "high": 0.0044,
+   "low": 0.0138
+  }
+ },
+ "top_types": [
+  {
+   "type": "BM_InOm",
+   "n": 144,
+   "nt": "acetylcholine",
+   "mean_diff_high_minus_low": 0.85,
+   "rate_high": 0.85,
+   "rate_low": 0.0
+  },
+  {
+   "type": "WG4",
+   "n": 48,
+   "nt": "acetylcholine",
+   "mean_diff_high_minus_low": -1.0,
+   "rate_high": 0.0,
+   "rate_low": 1.0
+  },
+  {
+   "type": "WG3",
+   "n": 48,
+   "nt": "unclear",
+   "mean_diff_high_minus_low": -1.0,
+   "rate_high": 0.0,
+   "rate_low": 1.0
+  },
+  {
+   "type": "BM",
+   "n": 43,
+   "nt": "acetylcholine",
+   "mean_diff_high_minus_low": 0.93,
+   "rate_high": 0.93,
+   "rate_low": 0.0
+  },
+  {
+   "type": "SNxx03",
+   "n": 28,
+   "nt": "acetylcholine",
+   "mean_diff_high_minus_low": -0.59,
+   "rate_high": 0.24,
+   "rate_low": 0.82
+  },
+  {
+   "type": "LC10a",
+   "n": 15,
+   "nt": "acetylcholine",
+   "mean_diff_high_minus_low": -0.66,
+   "rate_high": 0.01,
+   "rate_low": 0.67
+  },
+  {
+   "type": "JO-FV",
+   "n": 9,
+   "nt": "acetylcholine",
+   "mean_diff_high_minus_low": 0.75,
+   "rate_high": 0.75,
+   "rate_low": 0.0
+  },
+  {
+   "type": "LgAG1",
+   "n": 12,
+   "nt": "acetylcholine",
+   "mean_diff_high_minus_low": 0.5,
+   "rate_high": 1.0,
+   "rate_low": 0.5
+  },
+  {
+   "type": "PFNm_b",
+   "n": 13,
+   "nt": "acetylcholine",
+   "mean_diff_high_minus_low": 0.42,
+   "rate_high": 0.96,
+   "rate_low": 0.54
+  },
+  {
+   "type": "AVLP279",
+   "n": 13,
+   "nt": "acetylcholine",
+   "mean_diff_high_minus_low": -0.38,
+   "rate_high": 0.11,
+   "rate_low": 0.48
+  },
+  {
+   "type": "PFNm_a",
+   "n": 11,
+   "nt": "acetylcholine",
+   "mean_diff_high_minus_low": 0.43,
+   "rate_high": 0.82,
+   "rate_low": 0.39
+  },
+  {
+   "type": "T5b",
+   "n": 8,
+   "nt": "acetylcholine",
+   "mean_diff_high_minus_low": 0.58,
+   "rate_high": 0.58,
+   "rate_low": 0.0
+  },
+  {
+   "type": "T5c",
+   "n": 7,
+   "nt": "acetylcholine",
+   "mean_diff_high_minus_low": 0.59,
+   "rate_high": 0.59,
+   "rate_low": 0.0
+  },
+  {
+   "type": "T5d",
+   "n": 7,
+   "nt": "acetylcholine",
+   "mean_diff_high_minus_low": 0.52,
+   "rate_high": 0.52,
+   "rate_low": 0.01
+  },
+  {
+   "type": "(untyped)",
+   "n": 16,
+   "nt": "gaba",
+   "mean_diff_high_minus_low": 0.21,
+   "rate_high": 0.55,
+   "rate_low": 0.34
+  }
+ ]
+}
