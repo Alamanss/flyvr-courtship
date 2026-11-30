@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VR-стенд поведения дрозофилы</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <script>if (new URLSearchParams(location.search).get('net') === 'full') addEventListener('DOMContentLoaded', () => {
+    const e = document.getElementById('ld-s'); if (e) e.textContent = 'полный режим · 40 000 нейронов · 2,1 млн связей · ~8 МБ'; });</script>
+  <div id="loader"><div class="ld-ring"></div><div class="ld-t">Загружаю мозг самца</div>
+    <div class="ld-s" id="ld-s">подсеть коннектома MaleCNS · 7 360 нейронов · ~1 МБ</div></div>
+  <div id="app"></div>
+
+  <div id="hud">
+    <header class="title">
+      <span class="mark"></span>
+      <div>
+        <h1>VR-стенд поведения дрозофилы</h1>
+        <p id="role-sub">Вы — самка. Самцом управляет модель подсети коннектома.</p>
+      </div>
+    </header>
+
+    <aside id="panel">
+      <button id="panel-toggle" title="Свернуть панель">⟨⟩</button>
+      <div class="body">
+        <div class="readouts">
+          <div class="ro"><span>P1 на самку (от её максимума) <i id="rec-dot" hidden>● REC</i></span><b id="ro-ar">0.00</b></div>
+          <div class="bar"><div id="ro-bar"></div></div>
+          <div class="ro"><span>Дистанция</span><b id="ro-dist">—</b></div>
+          <div class="ro"><span>Песня</span><b id="ro-song">нет</b></div>
+          <div class="ro"><span>Крыло</span><b id="ro-wing">0°</b></div>
+          <div class="ro"><span>P1 от уровня песни</span><b id="ro-p1song">0%</b></div>
+          <div class="ro"><span>Отказов</span><b id="ro-rej">0</b></div>
+          <div class="ro"><span>Память (KC→MBON)</span><b id="ro-mem">0%</b></div>
+          <div class="ro"><span>Избегание cVA</span><b id="ro-avoid">×1.0</b></div>
+          <div class="ro" id="ro-choice-row" hidden><span>Выбор самца (время ухаживания)</span><b id="ro-choice">—</b></div>
+        </div>
+        <div id="controls"></div>
+      </div>
+    </aside>
+
+    <div id="eyes-label" hidden>ГЛАЗА САМЦА · 800 ФАСЕТОК</div>
+    <div id="help">
+      <span id="help-move"><b>WASD</b> движение · <b>мышь</b> (зажать) камера · <b>колесо</b> масштаб</span><br>
+      <b>Пробел</b> отказать · <b>C</b> вид от первого лица · <b>E</b> глаза · <b>M</b> звук
+    </div>
+    <button id="vrbtn" disabled>Проверка VR…</button>
+    <div id="toast"></div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

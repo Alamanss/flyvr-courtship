@@ -1,0 +1,72 @@
+{
+ "DC1 (aSP-f)": {
+  "n": 66,
+  "types": [
+   "AVLP753m",
+   "LH001m",
+   "LH002m",
+   "LH003m",
+   "LH006m",
+   "LH008m",
+   "PVLP205m",
+   "SLP160"
+  ],
+  "nt": {
+   "acetylcholine": 66
+  },
+  "n_to_p1": 57,
+  "input_to_p1_virgin": 0.009333737936605763,
+  "input_to_p1_mated": 0.12082179895074968,
+  "input_to_p1_cva_only": 0.1670840939744757,
+  "rate_virgin": 0.12225466175104058,
+  "rate_mated": 0.4980293135299827,
+  "rate_cva_only": 0.5915993232227982
+ },
+ "LC1": {
+  "n": 25,
+  "types": [
+   "AVLP743m",
+   "LH004m",
+   "LH007m"
+  ],
+  "nt": {
+   "gaba": 14,
+   "unclear": 11
+  },
+  "n_to_p1": 25,
+  "input_to_p1_virgin": -0.00037503741550394824,
+  "input_to_p1_mated": -0.008483444813496829,
+  "input_to_p1_cva_only": -0.003555027064694634,
+  "rate_virgin": 0.0045139141473919155,
+  "rate_mated": 0.6626269549131394,
+  "rate_cva_only": 0.8931749272346496
+ },
+ "aSP8 (aSP-k)": {
+  "n": 70,
+  "types": [
+   "AVLP002",
+   "AVLP005",
+   "AVLP009",
+   "AVLP734m",
+   "AVLP755m",
+   "AVLP760m",
+   "AVLP761m",
+   "AVLP762m",
+   "AVLP763m",
+   "CB2763",
+   "ICL008m",
+   "LHAV4c2",
+   "WED001"
+  ],
+  "nt": {
+   "gaba": 70
+  },
+  "n_to_p1": 60,
+  "input_to_p1_virgin": -0.012771398675821524,
+  "input_to_p1_mated": -0.017603863508207262,
+  "input_to_p1_cva_only": -0.022405104065643302,
+  "rate_virgin": 0.05676301155481711,
+  "rate_mated": 0.08125111323969988,
+  "rate_cva_only": 0.10132850717379631
+ }
+}

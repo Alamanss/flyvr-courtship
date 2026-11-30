@@ -1,0 +1,1 @@
+{"gain": 6.0, "seed": 0, "cond": "sham", "drift": 0.0, "train_s": 30.0, "test_s": 20.0, "mated_CI": 0.17, "mated_near": 0.575, "mated_wing": 0.05603923045162358, "mated_p1": 0.025928347657900305, "virgin_CI": 0.285, "virgin_near": 0.67, "virgin_wing": 0.1067815914788072, "virgin_p1": 0.009423906315350904, "sec": 33.2}
