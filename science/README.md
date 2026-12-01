@@ -2,7 +2,7 @@
 
 Comments inside the scripts and the generated summaries are in Russian; this page maps them to the preprint.
 All simulation scripts import `cc_common.py`, which loads the author's *flycraft* rate model (expected next to this
-repository) and the MaleCNS v1.0 files. `CC_GAIN` sets the coupling strength (default 2; the paper also uses 6).
+repository in a folder named `flycraft`: https://github.com/Alamanss/malecns-odor-learning) and the MaleCNS v1.0 files. `CC_GAIN` sets the coupling strength (default 2; the paper also uses 6).
 
 ## Simulations (need flycraft + MaleCNS)
 

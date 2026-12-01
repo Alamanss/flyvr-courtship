@@ -42,8 +42,8 @@ Seeds are noise realizations of one network, not individual flies: intervals des
 - **The demo**: `python -m http.server 8234 --directory web`, then open `http://localhost:8234`
   (`?net=full` for the 40,000-neuron subnetwork).
 - **Re-running the simulations** additionally needs the author's rate-model framework *flycraft* (imported unchanged
-  by `science/cc_common.py`; it is being prepared for a separate release) and the MaleCNS v1.0 connectome files
-  from Janelia.
+  by `science/cc_common.py`) and the MaleCNS v1.0 connectome files from Janelia. The framework is public:
+  `git clone https://github.com/Alamanss/malecns-odor-learning flycraft` next to this repository.
 
 ## Data and licenses
 
